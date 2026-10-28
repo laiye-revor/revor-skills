@@ -1,6 +1,10 @@
 ---
 name: revor-company-discovery
 description: Discover and rank a list of companies matching a natural-language ideal customer profile through Revor Websets. Use when the user asks to find target companies, prospects, leads, suppliers, buyers, manufacturers, distributors, or other company lists by geography, industry, product, business model, or qualification criteria. Return the company list directly with evidence-based fit explanations; do not perform contact lookup or outreach.
+description_zh: 通过 Revor Websets 按自然语言 ICP 发现并排序目标企业，适用于潜客、买家、供应商、制造商和分销商名单。
+description_en: Discover and rank target companies, prospects, buyers, suppliers, manufacturers, and distributors through Revor Websets.
+version: 1.1.1
+author: Revor AI
 ---
 
 # Revor Company Discovery
@@ -9,10 +13,12 @@ Turn a natural-language target profile into one Revor Webset and return its qual
 
 ## Choose one execution route
 
-If `revor_create_webset`, `revor_get_webset`, and `revor_list_webset_items` MCP tools are available, use them. Generate a stable `idempotency_key` for creation, reuse it only for an exact retry, follow the returned Webset until completion, and paginate all qualified items. Skip the local configuration preflight on this route.
+If Revor MCP tools are available, use `revor_get_credits`, `revor_list_prospect_lists`, `revor_create_prospect_list`, `revor_get_prospect_list`, `revor_get_prospect_search_plan`, `revor_list_prospects`, `revor_expand_prospect_list`, and `revor_get_job` as applicable. Use `revor_get_credits` only when the user asks about balance or when insufficient credits blocks execution. For an existing Webset request, list or open the existing resource instead of creating a duplicate. Generate a stable `idempotency_key` for each creation, reuse it only for an exact retry, follow the returned Webset until completion, and paginate all qualified items. Skip the local configuration preflight on this route.
 
 Otherwise resolve `scripts/revor-websets.mjs` relative to this file. Do not recreate the API requests with curl or inline code.
 The bundled client requires Node.js 18 or newer.
+
+The bundled client uses the `/api/v2/prospect-lists` entry points. Existing `/api/v2/websets` clients remain supported; command options, `webset_id`, and response fields retain their existing names.
 
 On the bundled-client route, run configuration preflight once before creating a Webset:
 
@@ -25,9 +31,8 @@ The preflight verifies the API key against Revor and returns the available credi
 If the key is missing or rejected:
 
 1. Ask the user to create a key at [Revor API Keys](https://revor.ai/zh/my-api-keys).
-2. Ask them to send the new key in the current private conversation, with a brief warning not to post it publicly.
-3. Treat that reply as authorization to create the returned `config_file` and save `REVOR_API_KEY="..."`. Never repeat the key in chat or logs.
-4. Rerun `config`, retry the pending search, and continue automatically. Ask the user to edit the file only if the host cannot write it.
+2. Direct them to enter it in the client's private Secret input or the exact local `config_file` returned by preflight. Never ask them to paste the key into chat.
+3. Rerun `config`, retry the pending search, and continue automatically after the user confirms local configuration is complete.
 
 If the user explicitly supplies `REVOR_BASE_URL`, preserve the key and update only that value. Never guess or silently switch hosts.
 
@@ -58,6 +63,10 @@ node <client> resume --webset-id "uuid"
 
 The client follows the Webset resource through `generating_criteria`, `searching`, and `verifying`; it does not mistake a completed preparation job for completed discovery. It also reads every qualified result page and rejects duplicate, provisional, or invalid completed results.
 
+On the MCP route, `revor_get_prospect_search_plan` can read generated criteria and the persisted search strategy before the full search completes. Respect `criteria_ready` and `strategy_ready`; this read does not start another search or consume additional credits.
+
+If the user explicitly asks for more targets from a completed Webset, call `revor_expand_prospect_list`. Its `count` is the additional amount, not the new total. Preserve the returned job ID and follow `next_action` with `revor_get_job`; never repeat the Find More creation call merely to check progress. This capability is currently available on the MCP route, not the bundled client route.
+
 ## Control result size
 
 Use `--detail standard --page-size 10` for the normal Agent workflow. The client follows every cursor page, but each API response stays bounded and omits long per-criterion reasoning and reference URLs.
@@ -74,7 +83,7 @@ Do not request a page size above the mode limit. The client rejects invalid comb
 
 Follow the client's `error_kind` and `recommended_action`. Preserve the `webset_id` and completed work.
 
-- `missing_api_key`, `authentication_failed`: obtain and configure a replacement key, rerun `config`, then retry.
+- `missing_api_key`, `authentication_failed`: have the user configure a replacement key through a private Secret input or the returned local config path, rerun `config`, then retry. Never request the key in chat.
 - `invalid_configuration`, `endpoint_not_found`: show the exact base URL and path; ask the user to correct `REVOR_BASE_URL` rather than guessing another host.
 - `invalid_command`, `invalid_request`: correct a deterministic argument error; ask only when the intended value is ambiguous.
 - `permission_denied`: explain that the key lacks the required capability; ask the user to update its permissions or provide a correctly scoped key, then retry.
@@ -102,4 +111,4 @@ After the table, add only useful synthesis:
 - material qualification or coverage limitations;
 - a short suggested next step when relevant, such as researching selected companies or finding contacts with a separate Skill.
 
-Do not create HTML, a Markdown file, outreach copy, or a full background report unless the user separately requests it. The current Skill does not support Find More, editing criteria, cancellation, deletion, export, contact search, or outreach.
+Do not create HTML, a Markdown file, outreach copy, or a full background report unless the user separately requests it. Find More is supported only through the MCP route and only after an explicit request. The current Skill does not edit criteria, delete or export Websets, search contacts, or perform outreach.

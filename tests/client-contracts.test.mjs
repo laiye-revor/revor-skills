@@ -1,5 +1,6 @@
 import assert from "node:assert/strict"
 import { execFile } from "node:child_process"
+import fs from "node:fs"
 import http from "node:http"
 import os from "node:os"
 import path from "node:path"
@@ -13,6 +14,70 @@ const tempHome = path.join(os.tmpdir(), `revor-skills-test-${process.pid}`)
 const requests = []
 let server
 let baseUrl
+
+const skillNames = [
+  "revor-company-discovery",
+  "revor-company-research",
+  "revor-contact-search",
+  "revor-outreach",
+]
+
+const currentMcpTools = [
+  "revor_whoami",
+  "revor_get_credits",
+  "revor_list_connect_accounts",
+  "revor_send_outreach",
+  "revor_like_linkedin_post",
+  "revor_research_public_web",
+  "revor_find_contacts",
+  "revor_customs_company_candidates",
+  "revor_customs_discover_companies",
+  "revor_customs_full_report",
+  "revor_customs_counterparties",
+  "revor_customs_categories",
+  "revor_customs_trend",
+  "revor_customs_countries",
+  "revor_create_prospect_list",
+  "revor_expand_prospect_list",
+  "revor_list_prospect_lists",
+  "revor_get_prospect_list",
+  "revor_get_prospect_search_plan",
+  "revor_list_prospects",
+  "revor_get_job",
+  "revor_cancel_job",
+]
+
+test("skills expose WorkBuddy marketplace metadata and cover every current MCP tool", () => {
+  const sources = skillNames.map((name) => {
+    const source = fs.readFileSync(path.join(repoDir, "skills", name, "SKILL.md"), "utf8")
+    const frontmatter = source.split("---", 3)[1] || ""
+    for (const field of ["description", "description_zh", "description_en", "version", "author"]) {
+      assert.match(frontmatter, new RegExp(`^${field}:\\s*\\S`, "m"), `${name} missing ${field}`)
+    }
+    return source
+  }).join("\n")
+
+  for (const tool of currentMcpTools) {
+    assert.match(sources, new RegExp(`\\b${tool}\\b`), `skills missing current MCP tool ${tool}`)
+  }
+  assert.doesNotMatch(sources, /(?:send|paste) (?:me |the )?(?:new )?(?:API )?key (?:here|in (?:this )?(?:private )?conversation)/i)
+})
+
+test("skill reference links resolve inside their skill directories", () => {
+  for (const name of skillNames) {
+    const skillDir = path.join(repoDir, "skills", name)
+    const source = fs.readFileSync(path.join(skillDir, "SKILL.md"), "utf8")
+    const references = source.matchAll(/`(references\/[^`]+\.md)`/g)
+    for (const [, relativePath] of references) {
+      assert.equal(
+        fs.existsSync(path.join(skillDir, relativePath)),
+        true,
+        `${name} references missing file ${relativePath}`,
+      )
+    }
+    assert.doesNotMatch(source, /`reference\//, `${name} still uses the nonstandard reference/ directory`)
+  }
+})
 
 function json(response, body) {
   response.writeHead(200, { "content-type": "application/json" })
@@ -50,13 +115,13 @@ before(async () => {
         },
       })
     }
-    if (request.method === "POST" && request.url === "/api/v2/websets") {
+    if (request.method === "POST" && request.url === "/api/v2/prospect-lists") {
       return json(response, { webset: { id: "00000000-0000-4000-8000-000000000001", status: "searching" } })
     }
-    if (request.url === "/api/v2/websets/00000000-0000-4000-8000-000000000001") {
+    if (request.url === "/api/v2/prospect-lists/00000000-0000-4000-8000-000000000001") {
       return json(response, { item: { id: "00000000-0000-4000-8000-000000000001", status: "completed", title: "Test Webset", query: "test", criteria: [], progress: {} } })
     }
-    if (request.url?.startsWith("/api/v2/websets/00000000-0000-4000-8000-000000000001/items?")) {
+    if (request.url?.startsWith("/api/v2/prospect-lists/00000000-0000-4000-8000-000000000001/prospects?")) {
       return json(response, { detail: "standard", items: [{ id: "item-1", match: { status: "full" } }], has_more: false, next_cursor: null })
     }
     response.writeHead(404, { "content-type": "application/json" })

@@ -2,3 +2,6 @@
 .env
 .env.local
 .env.*.local
+
+# ChatGPT Plugin 构建产物
+/dist/

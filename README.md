@@ -25,6 +25,8 @@ Install from GitHub:
 npx skills add laiye-revor/revor-skills
 ```
 
+The Skills prefer the connected REVOR AI MCP when its tools are available. MCP authentication uses the client's secure OAuth or secret flow, so users should never paste an API key into chat. The bundled scripts remain available as a fallback for hosts without MCP support.
+
 ## Repository Structure
 
 ```txt
@@ -43,7 +45,7 @@ skills/
       revor-websets.mjs
   revor-outreach/
     SKILL.md
-    reference/
+    references/
       accounts.md
       dispatch/
         dispatch.md
@@ -55,9 +57,25 @@ skills/
 A typical skill directory contains:
 
 - `SKILL.md`: the main skill definition, trigger guidance, and execution rules.
-- `reference/`: supporting documentation used only when relevant to the task.
+- `references/`: supporting documentation used only when relevant to the task.
 - Optional examples or supporting files for more complex workflows.
 
 ## Notes
 
 Some skills may require Revor configuration, such as `REVOR_API_KEY`, before they can perform live API-backed actions. See the relevant skill's `SKILL.md` for exact requirements.
+
+Company discovery now uses the clearer `/api/v2/prospect-lists` entry points. Existing clients using `/api/v2/websets` remain compatible; request parameters and response fields keep their existing names.
+
+## ChatGPT Plugin package
+
+Build the submission ZIP from these same four Skills:
+
+```bash
+node scripts/build-chatgpt-plugin.mjs
+```
+
+The output is `dist/chatgpt/revor-ai-1.0.1.zip`. The ChatGPT export adds an
+OAuth/MCP-only execution rule and normalizes frontmatter metadata without changing
+the general-purpose source Skills. See [submission instructions](plugins/chatgpt/README.md)
+for review materials and validation limits. Builds use the current working tree;
+review pending changes before submitting a release.

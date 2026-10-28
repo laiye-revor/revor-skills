@@ -264,7 +264,7 @@ async function readAllQualifiedItems(config, websetId, options) {
       detail: readOptions.detail,
     })
     if (cursor) search.set("cursor", cursor)
-    const body = await requestJson(config, `/api/v2/websets/${encodeURIComponent(websetId)}/items?${search}`)
+    const body = await requestJson(config, `/api/v2/prospect-lists/${encodeURIComponent(websetId)}/prospects?${search}`)
     if (body?.detail !== readOptions.detail) {
       throw new ClientError("Webset items response used an unexpected detail mode", {
         error_kind: "invalid_response",
@@ -300,7 +300,7 @@ async function waitForWebset(config, websetId, options) {
   const deadline = Date.now() + timeoutMs
   let lastProgress = ""
   while (Date.now() < deadline) {
-    const detail = await requestJson(config, `/api/v2/websets/${encodeURIComponent(websetId)}`)
+    const detail = await requestJson(config, `/api/v2/prospect-lists/${encodeURIComponent(websetId)}`)
     const item = detail?.item
     if (!item?.id) throw new ClientError("Revor Webset response did not contain item.id", { error_kind: "invalid_response", retryable: false, recommended_action: "report_exact_error_and_ask_user", webset_id: websetId })
     const progressState = JSON.stringify([item.status, item.progress])
@@ -392,7 +392,7 @@ async function runSearch(config, options) {
   const idempotencyKey = option(options, "idempotency-key", defaultIdempotencyKey(payload))
   let created
   try {
-    created = await requestJson(config, "/api/v2/websets", {
+    created = await requestJson(config, "/api/v2/prospect-lists", {
       method: "POST",
       headers: { "Idempotency-Key": idempotencyKey },
       body: JSON.stringify(payload),

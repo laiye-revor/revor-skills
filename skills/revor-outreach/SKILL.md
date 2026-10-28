@@ -1,6 +1,10 @@
 ---
 name: revor-outreach
 description: Function-triggered outreach execution via Revor for LinkedIn, Email, and WhatsApp. Use this skill to detect outreach intent, validate sending prerequisites, draft channel-ready copy, and dispatch only after requirements are met and user confirmation is clear. If required recipient/contact data is missing, ask the user to provide it or search it first.
+description_zh: 通过 Revor 起草并执行已授权的邮件、LinkedIn 和 WhatsApp 触达；对外发送或点赞前核对账户、对象、内容并取得明确确认。
+description_en: Draft and execute authorized Email, LinkedIn, and WhatsApp outreach after validating the account, recipient, content, and user confirmation.
+version: 1.1.0
+author: Revor AI
 ---
 
 # Revor Outreach (Function-Triggered)
@@ -18,7 +22,7 @@ It should:
 
 If required recipient data is missing (`profile_url`, `address`, `phone`), **do not fabricate**. Ask the user to provide it or search it first.
 
-When Revor MCP tools are available, prefer `revor_list_connect_accounts`, `revor_send_outreach`, `revor_like_linkedin_post`, and `revor_get_job`. Otherwise use the API flow in the routed reference files. Do not mix MCP and API retries: they share the same account permissions, limits, credits, jobs, and idempotency semantics.
+When Revor MCP tools are available, prefer `revor_whoami`, `revor_list_connect_accounts`, `revor_send_outreach`, `revor_like_linkedin_post`, `revor_get_job`, and `revor_cancel_job`. OAuth-authenticated MCP does not require a separate API key preflight: use `revor_whoami` for identity/permission diagnostics and `revor_list_connect_accounts` for channel readiness. Otherwise use the API flow in the routed reference files. Do not mix MCP and API retries: they share the same account permissions, limits, credits, jobs, and idempotency semantics.
 
 ---
 
@@ -29,7 +33,7 @@ Do not read every file by default. First identify the task type, then read the r
 ### A. Account / readiness / sendability checks
 
 Read:
-- `reference/accounts.md`
+- `references/accounts.md`
 
 Use this when the task is about:
 - checking whether Revor is ready to send,
@@ -40,8 +44,8 @@ Use this when the task is about:
 ### B. Outreach dispatch (LinkedIn / Email / WhatsApp)
 
 Read in this order:
-1. `reference/accounts.md`
-2. `reference/dispatch/dispatch.md`
+1. `references/accounts.md`
+2. `references/dispatch/dispatch.md`
 
 Use this when the user wants to:
 - send a LinkedIn invite/message,
@@ -52,8 +56,8 @@ Use this when the user wants to:
 ### C. LinkedIn post-like warm-up
 
 Read in this order:
-1. `reference/accounts.md`
-2. `reference/dispatch/linkedin-post-like.md`
+1. `references/accounts.md`
+2. `references/dispatch/linkedin-post-like.md`
 
 Use this when the user wants to:
 - like a relevant LinkedIn post,
@@ -67,7 +71,7 @@ If the user wants copy but does **not** clearly ask for immediate dispatch:
 - draft the outreach,
 - do **not** send yet.
 
-You may reference `reference/dispatch/dispatch.md` for channel constraints, but do not treat draft generation as automatic permission to dispatch.
+You may reference `references/dispatch/dispatch.md` for channel constraints, but do not treat draft generation as automatic permission to dispatch.
 
 ---
 
@@ -95,11 +99,11 @@ If missing, ask for target + channel before continuing.
 - user asks to send now / proceed with sending.
 
 Before any actual dispatch, read:
-- `reference/accounts.md`
+- `references/accounts.md`
 
 All required conditions:
 1. User has a Revor account (with usable paid access if required by Revor plan/policy).
-2. User has a valid API key.
+2. The current route is authenticated: OAuth permission on MCP, or a valid API key on the bundled API route.
 3. User has connected at least one sendable channel account (LinkedIn / Email / WhatsApp).
 4. For the requested channel, a connected account exists with `can_send=true`. Use other status fields only as diagnostic context.
 
@@ -108,7 +112,7 @@ If missing, guide clearly:
 - API key page: `https://revor.ai/zh/my-api-keys`
 - Connect send accounts: `https://revor.ai/console/connect`
 
-Important: preserve the reminder style and user guidance in `reference/accounts.md`. Do not reduce it to a terse rejection.
+Important: preserve the reminder style and user guidance in `references/accounts.md`. Do not reduce it to a terse rejection.
 
 ---
 
@@ -138,8 +142,8 @@ If information is incomplete, ask only the minimum necessary questions. If still
 - channel-specific recipient fields are complete.
 
 Read in order:
-1. `reference/accounts.md`
-2. `reference/dispatch/dispatch.md`
+1. `references/accounts.md`
+2. `references/dispatch/dispatch.md`
 
 **Channel-required fields:**
 - LinkedIn: `recipient.profile_url` (the contact's **personal LinkedIn profile page URL**, e.g. their public `/in/...` profile link — not a search results page or company page)
@@ -153,7 +157,7 @@ If any required field is missing:
 
 ---
 
-## 4) Environment & Secret Rules
+## 4) Environment & Secret Rules (Bundled API Route Only)
 
 Prefer persistent configuration so new windows/sessions do not require reconfiguration.
 
@@ -184,7 +188,7 @@ Rules:
 - never store secret values in prompts, MEMORY.md, chat transcripts, or committed repo files,
 - if `.env` is used and file does not exist, create `~/.config/RevorSkill/.env`,
 - if keys are missing, add key names without overwriting existing values,
-- if user provides a key in chat and asks for help, configure it directly in persistent config (default `~/.config/RevorSkill/.env`),
+- never ask the user to provide a key through chat; use a private Secret input or have the user enter it locally in `~/.config/RevorSkill/.env`,
 - verification checks are recommended but should stay lightweight and non-blocking,
 - never echo full API keys in outputs; mask as `****`.
 
@@ -208,7 +212,7 @@ Then read only the relevant reference files.
 
 For every actual send request, readiness checks are mandatory.
 Read:
-- `reference/accounts.md`
+- `references/accounts.md`
 
 Do not skip this step.
 

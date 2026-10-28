@@ -1,6 +1,10 @@
 ---
 name: revor-contact-search
 description: Find role-focused company contacts through the Revor contacts API using a verified company domain. Use when the user asks to find employees, decision-makers, executives, procurement, supply-chain, sales, finance, or other business contacts at a company, or asks for work emails and LinkedIn profiles. Reply directly with concise contact results; do not perform outreach.
+description_zh: 通过已验证的企业官方域名查找高管、采购、供应链、销售、财务等商务联系人及可用工作邮箱和 LinkedIn 资料。
+description_en: Find role-focused employees and decision-makers by verified company domain, including available work emails and LinkedIn profiles.
+version: 1.1.0
+author: Revor AI
 ---
 
 # Revor Contact Search
@@ -9,7 +13,7 @@ Find relevant people at one company from its official domain. This Skill searche
 
 ## Choose one execution route
 
-If `revor_find_contacts` and `revor_get_job` MCP tools are available, use them. Generate a stable `idempotency_key`, reuse it only for an exact retry, and poll the returned job to a terminal state. Skip the local configuration preflight on this route.
+If `revor_find_contacts` and `revor_get_job` MCP tools are available, use them. Generate a stable `idempotency_key` and reuse it only for an exact retry. If the result contains `next_action`, wait its `retry_after_ms` and call the named tool with the supplied arguments until `succeeded`, `failed`, or `cancelled`; do not repeat the contact search to poll. Skip the local configuration preflight on this route.
 
 Otherwise resolve `scripts/revor-contacts.mjs` relative to this file. Do not recreate the API request with curl or inline code.
 The bundled client requires Node.js 18 or newer.
@@ -25,9 +29,8 @@ Continue only when `ready` is `true`. The client shares `~/.config/RevorSkill/.e
 If the key is missing or rejected:
 
 1. Ask the user to create a key at [Revor API Keys](https://revor.ai/zh/my-api-keys).
-2. Ask them to send the new key in the current private conversation. Briefly warn against sharing it in public or shared conversations.
-3. Treat that reply as authorization to create the returned `config_file` and save `REVOR_API_KEY="..."`. Never repeat the key in chat or logs.
-4. Rerun `config`, retry the pending search, and continue automatically. Ask the user to edit the file only if the host cannot write it.
+2. Have them enter it in the client's private Secret input or the exact local `config_file` returned by preflight. Never ask them to paste the key into chat.
+3. Rerun `config`, retry the pending search, and continue after the user confirms local configuration.
 
 If the user explicitly supplies `REVOR_BASE_URL`, preserve the key and update only that value. Never guess or silently switch hosts.
 

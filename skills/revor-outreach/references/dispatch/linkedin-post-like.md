@@ -9,14 +9,14 @@ Use it when the user wants to:
 - do lightweight warm-up engagement before direct outreach,
 - trigger Revor's LinkedIn post-like workflow.
 
-If the task is standard message dispatch, read `reference/dispatch/dispatch.md` instead.
+If the task is standard message dispatch, read `references/dispatch/dispatch.md` instead.
 
 ---
 
 ## 2) Preconditions
 
 Before calling the post-like API, confirm all of the following:
-1. `REVOR_API_KEY` is valid.
+1. The current MCP connection is OAuth-authorized, or `REVOR_API_KEY` is valid on the REST fallback.
 2. At least one usable LinkedIn account exists.
 3. If multiple usable LinkedIn accounts exist, pass `account_id` explicitly.
 4. The target `profile_url` (or equivalent accepted field) is provided.
@@ -26,11 +26,11 @@ If these are not satisfied:
 - do not execute the like request,
 - resolve account readiness or missing input first.
 
-For account readiness rules, read `reference/accounts.md` first.
+For account readiness rules, read `references/accounts.md` first.
 
 ---
 
-## 3) API Usage — Like a Relevant LinkedIn Post
+## 3) REST Fallback — Like a Relevant LinkedIn Post
 
 Base URL:
 
@@ -93,6 +93,8 @@ If no relevant post is found:
 
 This endpoint is also asynchronous.
 A successful create request does not mean the like action has completed.
+
+On the MCP route, `revor_like_linkedin_post` returns the same job semantics plus an executable `next_action`. Save the job ID and follow `next_action` with `revor_get_job`; never repeat the like tool merely to check progress.
 
 After creation, check the job result with:
 

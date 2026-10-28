@@ -11,7 +11,7 @@ Use it to:
 - check job results and interpret final outcome,
 - explain dispatch-specific failures.
 
-If the task is only about account/API/channel readiness, read `reference/accounts.md` first.
+If the task is only about account/API/channel readiness, read `references/accounts.md` first.
 
 ---
 
@@ -29,7 +29,7 @@ Read this file when:
 ## 3) Required Dispatch Preconditions
 
 Before dispatch, all of the following must already be true:
-1. `REVOR_API_KEY` is valid.
+1. The current MCP connection is OAuth-authorized, or `REVOR_API_KEY` is valid on the REST fallback.
 2. A sendable account exists for the requested channel.
 3. A matching `account_id` has been selected.
 4. Channel-required recipient data is complete.
@@ -56,7 +56,7 @@ If any required field is missing:
 
 ---
 
-## 5) API Usage — Create Outreach Dispatch
+## 5) REST Fallback — Create Outreach Dispatch
 
 Base URL:
 
@@ -170,6 +170,8 @@ WhatsApp requires `recipient.phone` and `content.text` or an attachment:
 
 A successful write request typically returns `202 Accepted` with a job id.
 That does **not** mean the message or action has already completed.
+
+On the MCP route, `revor_send_outreach` returns the same job semantics plus an executable `next_action`. Save the job ID and follow `next_action` with `revor_get_job`; never repeat the send tool merely to check progress.
 
 Always check the job result with:
 

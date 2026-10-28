@@ -1,6 +1,10 @@
 ---
 name: revor-company-research
 description: Research a company with Revor public-web evidence, customs entity resolution and trade data, and role-focused contacts. Use for company background checks, supplier or buyer due diligence, customer research, trade intelligence, commercial assessment, risk review, meeting preparation, or finding relevant company contacts. Reply directly with a sourced, decision-oriented answer.
+description_zh: 使用 Revor 的公开网络证据、海关贸易数据和联系人数据完成企业背调、尽调、商业评估与会前准备。
+description_en: Research companies with public-web evidence, customs trade intelligence, and role-focused business contacts.
+version: 1.1.0
+author: Revor AI
 ---
 
 # Revor Company Research
@@ -13,7 +17,7 @@ Critical customs-routing rule: a request for a company's export activity normall
 
 ## Choose one execution route
 
-If Revor MCP tools are available, use `revor_research_public_web`, `revor_customs_company_candidates`, `revor_customs_full_report`, `revor_find_contacts`, and `revor_get_job`. Generate one stable `idempotency_key` for each new executing call, reuse it only for an exact retry, and poll returned jobs to a terminal state. Skip the local configuration preflight on this route.
+If Revor MCP tools are available, prefer them and skip local configuration preflight. The current research toolset includes `revor_research_public_web`, `revor_find_contacts`, `revor_customs_company_candidates`, `revor_customs_discover_companies`, `revor_customs_full_report`, `revor_customs_counterparties`, `revor_customs_categories`, `revor_customs_trend`, `revor_customs_countries`, `revor_get_job`, and `revor_cancel_job`. Generate one stable `idempotency_key` for each new executing call and reuse it only for an exact retry. When a result contains `next_action`, wait its `retry_after_ms` and call the named tool with the supplied arguments; do not repeat the creation tool to poll.
 
 Otherwise run the sibling script `scripts/revor-api.mjs` for every Revor data call. Resolve its path relative to this `SKILL.md`; do not rewrite its HTTP logic with inline JavaScript or curl. The bundled client requires Node.js 18 or newer. The investigation flow below applies to both routes; its command examples show the bundled-client form.
 
@@ -30,10 +34,10 @@ Do not inspect environment variables manually, search for other `.env` files, te
 - Continue only when `ready` is `true`.
 - Use the returned `base_url` unchanged for the entire task.
 - `config_file_exists: false` is not an error when `ready: true`; the key may be supplied by the host process. Use `api_key_source` and `base_url_source` to understand the effective configuration.
-- When `ready` is `false`, do not make a data request yet. Tell the user that the key is missing, direct them to create one, and ask them to send the new key back in the current private conversation so you can configure it. After receiving it, write it to the exact returned `config_file`, rerun `config`, and continue the same research task from the first pending command; do not make them edit files, repeat the company, or restart the conversation.
+- When `ready` is `false`, do not make a data request yet. Tell the user that the key is missing, direct them to create one, and have them enter it in a private Secret input or the exact local `config_file` returned by preflight. Never ask them to paste it into chat. Rerun `config` after they confirm configuration, then continue the same research task from the first pending command.
 - Never print, echo, or expose the API key.
 
-If the user has no valid key, direct them to [Revor API Keys](https://revor.ai/zh/my-api-keys) to create one, then ask them to send the new key to you in the current private conversation. Treat sending the key with a request to continue as authorization to create the parent directory when needed and save it in the exact returned `config_file` as:
+If the user has no valid key, direct them to [Revor API Keys](https://revor.ai/zh/my-api-keys) to create one, then have them enter it privately in the exact returned `config_file` as:
 
 ```text
 REVOR_API_KEY="..."
@@ -42,7 +46,7 @@ REVOR_API_KEY="..."
 
 Configuration precedence is the persistent file, then the process environment, then a `.env` beside this Skill. `REVOR_BASE_URL` defaults to `https://revor.ai`. Test or staging hosts must be supplied explicitly by the user or their environment; never infer or guess one.
 
-If the user explicitly supplies a key or base URL and asks you to configure/use it, that authorizes updating only `REVOR_API_KEY` and/or `REVOR_BASE_URL` in the returned persistent `config_file`. Preserve every unspecified setting, never echo the key in chat or logs, rerun `config`, retry the pending command, and continue the original task. Do not ask the user to edit the file manually unless the host cannot write that path.
+If the user explicitly supplies a base URL, update only `REVOR_BASE_URL` in the returned persistent `config_file` and preserve every unspecified setting. Credentials must be entered through private client secret storage or locally by the user, never through chat. Rerun `config`, retry the pending command, and continue the original task after configuration.
 
 ## Error recovery
 
@@ -50,7 +54,7 @@ The client prints `error_kind`, `retryable`, and `recommended_action` for failur
 
 | Error | Required action |
 | --- | --- |
-| `missing_api_key`, `authentication_failed` | Direct the user to [Revor API Keys](https://revor.ai/zh/my-api-keys) and ask them to send the created/replacement key in the current private conversation. After receiving it, save it to the returned `config_file`, rerun `config`, retry the failed command, and continue. Do not guess why the key was rejected or ask the user to edit the file unless writing fails. |
+| `missing_api_key`, `authentication_failed` | Direct the user to [Revor API Keys](https://revor.ai/zh/my-api-keys), then have them enter the created/replacement key in private Secret storage or the returned local `config_file`. Never request it in chat. Rerun `config`, retry the failed command, and continue. |
 | `permission_denied` | Explain that the key is valid but lacks the required capability. Ask the user to update its permissions or provide a correctly scoped key, then rerun `config`, retry the failed command, and continue. Do not describe this as an invalid key. |
 | `membership_tier_insufficient` | Explain that the current Revor plan does not include the requested capability. Continue from the failed command after the user upgrades; do not replace the data source. |
 | `invalid_configuration`, `endpoint_not_found` | Show the exact `base_url` and `path`. Ask the user to confirm/correct `REVOR_BASE_URL`; never guess or silently switch hosts. Then rerun `config`, retry the failed command, and continue. |
@@ -69,8 +73,8 @@ Do not substitute built-in web search/fetch tools, Google, Bing, DuckDuckGo, or 
 For a missing or rejected key, keep the user response short and actionable. Include only:
 
 1. Open `https://revor.ai/zh/my-api-keys` and create an API key.
-2. Send the new key back in this private conversation and say that you will configure it for them. Briefly advise against sending it in a public or shared conversation.
-3. After receiving it, save it as `REVOR_API_KEY="..."` in the exact `config_file`, rerun `config`, and continue the original research task automatically.
+2. Enter the new key in the client's private Secret input or as `REVOR_API_KEY="..."` in the exact returned local `config_file`; never send it through chat.
+3. Rerun `config` after the user confirms setup, then continue the original research task automatically.
 
 Do not add speculative causes, environment theories, unrelated troubleshooting, or an offer to research without Revor while the user configures the key.
 
@@ -108,6 +112,15 @@ Do not infer the catalog from wording such as “imports,” “exports,” “�
 
 Use ISO 3166-1 alpha-3 country codes in Skill commands, such as `CHN`, `IDN`, or `PHL`. The API normalizes valid alpha-2 input, but do not send regional or invented codes such as `EU`.
 
+When the user wants to discover buyers or suppliers from trade activity without naming a subject company, use `revor_customs_discover_companies` on the MCP route instead of company-candidate resolution:
+
+- `company_role: "importer"` returns buyers; `company_role: "exporter"` returns suppliers.
+- Provide an explicit date range of at most one year and at least one HS code, product-description, origin-country, or destination-country filter.
+- Use `sort_by` to reflect the user's goal; default `trade_count` is appropriate when no value, quantity, or weight priority was requested.
+- Paginate deliberately and do not present one page as exhaustive market coverage.
+
+This is a paid discovery action. Generate a new stable `idempotency_key`, preserve it for exact retries, and follow `next_action` with `revor_get_job`. The bundled client does not currently expose this action; do not emulate it with unrelated scraping.
+
 ### 3. Resolve the customs-data company name
 
 Use an explicit date range of at most one year. Unless the user specifies otherwise, use the latest rolling 12 months ending on the current date. Keep exactly the same dates throughout candidate lookup and trade analysis.
@@ -133,6 +146,15 @@ node <client> trade-report --company-name "Exact verified candidate" --company-r
 ```
 
 Do not also call counterparties, categories, trends, and countries for the same scope after a successful full report. Use those focused commands only for a narrow follow-up question.
+
+On the MCP route, map focused questions explicitly:
+
+- `revor_customs_counterparties` for named buyers or suppliers;
+- `revor_customs_categories` for product and HS-code composition;
+- `revor_customs_trend` for monthly, quarterly, or yearly movement;
+- `revor_customs_countries` for origin or destination distribution.
+
+All five report tools use the same verified `company_name`, `company_role`, `catalog`, date range, and business filters. Never change the route merely because a focused report returns sparse data.
 
 Interpret trade data rather than listing it:
 
