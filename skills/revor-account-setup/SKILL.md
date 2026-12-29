@@ -1,9 +1,9 @@
 ---
 name: revor-account-setup
-description: Explain what a Revor account can do, what a channel costs and why a sender is missing. Use for plans, credit history, seats, permissions and connecting or reconnecting LinkedIn, WhatsApp or email. Check existing senders before recommending a purchase.
-description_zh: 解释套餐、积分、席位和权限，处理 LinkedIn、WhatsApp 或邮箱接入与重连。先确认已有账号是否可用，再判断是否需要新增席位。
-description_en: Explain what a Revor account can do, what a channel costs and why a sender is missing. Use for plans, credit history, seats, permissions and connecting or reconnecting LinkedIn, WhatsApp or email. Check existing senders before recommending a purchase.
-version: 1.5.0
+description: Explain what a Revor account can do, what a channel costs and why a sender is missing. Use for plans, credit history, seats, permissions and connecting or reconnecting LinkedIn, WhatsApp (App, official Meta Business API or coexistence) or email. Check existing senders before recommending a purchase.
+description_zh: 解释套餐、积分、席位和权限，处理 LinkedIn、WhatsApp（App、Meta 官方 API 或共存）或邮箱接入与重连。先确认已有账号是否可用，再判断是否需要新增席位。
+description_en: Explain what a Revor account can do, what a channel costs and why a sender is missing. Use for plans, credit history, seats, permissions and connecting or reconnecting LinkedIn, WhatsApp (App, official Meta Business API or coexistence) or email. Check existing senders before recommending a purchase.
+version: 1.5.1
 author: Revor AI
 ---
 
@@ -28,6 +28,16 @@ Use entitlements.credits.available_credits for spendable credits. Personal and e
 For questions about free credits, distinguish the standard new-user grant of 300 credits per month for 12 months from the one-time 100-credit ChatGPT connection reward. After connecting, check the ChatGPT row under Earn Free Credits → Connect MCP (做任务，赚积分 → 关联 MCP). Claim only when the button is available. If already awarded, do not add it again. Never require a prospect search or assume the reward is ready from connection status alone.
 
 For a charge, request include_detail=true with revor_list_credit_transactions. Sum signed credits once per ledger reference. Company and people searches share a transaction type. Use detail[].operation when available and leave the search kind unresolved if absent. Never add task totals across ledger rows.
+
+## Choose the WhatsApp connection
+
+Start with the number the user wants to keep and how their team handles inquiries. Offer the matching route visible in their workspace.
+
+- WhatsApp App connects an existing personal or Business App account.
+- The official Meta WhatsApp Business API supports centralized messaging and AI reception. Choose WhatsApp Business API（官方） in Connect for Meta authorization.
+- WhatsApp Business App coexistence is a Meta option for eligible businesses that want the same number on their phone and in Revor. Select Business App coexistence under the official API entry. History and contact sharing require separate permission on the phone.
+
+A WhatsApp link can open the App or an existing account. For API setup or coexistence, direct the user to the business entry in [Connect](https://revor.ai/console/connect) or [关联账号](https://revor.ai/zh/console/connect). If the workspace offers YCloud credentials, use that route only for an existing YCloud setup. Never request credentials in chat. Check available seats and the actual account capabilities before promising messaging or automation.
 
 ## Give the next step once
 

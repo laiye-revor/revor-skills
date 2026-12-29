@@ -91,7 +91,7 @@ Build the submission ZIP from these eleven Skills:
 node scripts/build-chatgpt-plugin.mjs
 ```
 
-The output is `dist/chatgpt/revor-ai-1.3.1.zip`. The ChatGPT export includes the three linked
+The output is `dist/chatgpt/revor-ai-1.3.2.zip`. The ChatGPT export includes the three linked
 workflow guides, normalizes frontmatter metadata and excludes standalone
 client setup, scripts and REST examples. See [submission instructions](plugins/chatgpt/README.md)
 for review materials and validation limits. Builds use the current working tree;
