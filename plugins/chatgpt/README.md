@@ -9,19 +9,19 @@
 
 ```bash
 node scripts/build-chatgpt-plugin.mjs
-unzip -t dist/chatgpt/revor-ai-1.2.0.zip
+unzip -t dist/chatgpt/revor-ai-1.3.0.zip
 ```
 
-产物：`dist/chatgpt/revor-ai-1.2.0.zip`，旁边的 `.validation.json` 记录文件清单、大小、SHA-256 和未完成事项。
+产物：`dist/chatgpt/revor-ai-1.3.0.zip`，旁边的 `.validation.json` 记录文件清单、大小、SHA-256 和未完成事项。
 脚本使用明确的文件白名单，不读取 `.env`，不注册 OAuth client，不执行 MCP 业务操作。
 包内图标来源于 MailBridge 的 `public/favicon.ico` 内嵌的 128×128 PNG，存放在本目录 `assets/logo.png`。脚本仅依赖 Node.js 标准库，无需安装 MailBridge 依赖。
 
 ## 已准备的内容
 
-- Portable Agent Plugins 格式及 OpenAI 展示信息，当前版本 `1.2.0`。
+- Portable Agent Plugins 格式及 OpenAI 展示信息，当前版本 `1.3.0`。
 - 生产 MCP：`https://revor.ai/api/mcp`，Streamable HTTP、OAuth DCR；授权、令牌及客户端注册端点均按正式环境的服务发现结果显式声明。
 - 保留当前完整功能所需 scope，包含 `offline_access`；没有在本任务中改动已暂缓的最小权限方案。
-- 直接打包现有企业发现、企业背调、联系人搜索、账号接入、智能体配置、外联、领英、海关、知识库、收件箱与商机 10 个 Skill；不新增综合 Skill。随包附带智能体和外联的 3 篇业务指南，按技能校验链接和白名单，排除独立客户端脚本。
+- 直接打包安装引导、企业发现、企业背调、联系人搜索、账号接入、智能体配置、外联、领英、海关、知识库、收件箱与商机 11 个 Skill。通过 onboardingSkill 指向 revor-get-started，安装后由用户选择运行。随包附带智能体和外联的 3 篇业务指南，按技能校验链接和白名单，排除独立客户端脚本。
 - 导出时将现有扩展 frontmatter 字段归入 `metadata`，保留多语言描述、版本和作者；打包 MCP 说明和所引用的业务指南。独立客户端的使用说明保留在 references/standalone.md，脚本和本地配置不进入 ZIP。
 - 5 个正向、3 个反向审核用例定义仅在本地校验，ZIP 省略 test_cases 以保留管理页原用例。它们尚未通过审核账号端到端执行，不能当作已通过的测试报告。
 - 官网、隐私政策、条款和 MCP 支持文档链接；官网公开支持邮箱为 `support@revor.ai`。
@@ -46,7 +46,7 @@ unzip -t dist/chatgpt/revor-ai-1.2.0.zip
 ## 验证范围与记录
 
 - ZIP 的全部条目需通过 `unzip -t` 完整性检查；固定时间和排序支持重复构建核对 SHA-256。
-- 打包时检查 JSON 字段、展示长度、图标尺寸、10 个 Skill 的 frontmatter 以及资源类型；文件清单和哈希记录在 `.validation.json`。
+- 打包时检查 JSON 字段、展示长度、图标尺寸、11 个 Skill 的 frontmatter 以及资源类型；文件清单和哈希记录在 `.validation.json`。
 - 官网、支持文档、隐私政策及条款均返回 HTTP 200。
 - 生产 OAuth 元数据返回 HTTP 200，声明 DCR、PKCE S256，包内 scope 均在服务端声明范围内。
 - 以上不包含官方完整 schema 验证、平台 MCP 扫描、登录授权、付费业务调用或审核账号端到端测试。

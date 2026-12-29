@@ -10,6 +10,7 @@ Each skill is defined by a `SKILL.md` file and may include additional reference 
 
 The repository currently includes:
 
+- `revor-get-started` guides new users from installation to their first prospecting task.
 - `revor-account-setup`: plan, credits, seat usage and channel access.
 - `revor-agent-setup`: agent drafts, channel assignment, knowledge, previews and activation.
 - `revor-outreach`: direct messages, campaigns, delivery and stopping.
@@ -37,6 +38,8 @@ The Skills prefer the connected REVOR AI MCP when its tools are available. MCP a
 
 ```txt
 skills/
+  revor-get-started/
+    SKILL.md
   revor-linkedin/
   revor-customs-data/
   revor-inbox-and-opportunities/
@@ -82,13 +85,13 @@ Company discovery now uses the clearer `/api/v2/prospect-lists` entry points. Ex
 
 ## ChatGPT Plugin package
 
-Build the submission ZIP from these same ten Skills:
+Build the submission ZIP from these eleven Skills:
 
 ```bash
 node scripts/build-chatgpt-plugin.mjs
 ```
 
-The output is `dist/chatgpt/revor-ai-1.2.0.zip`. The ChatGPT export includes the three linked
+The output is `dist/chatgpt/revor-ai-1.3.0.zip`. The ChatGPT export includes the three linked
 workflow guides, normalizes frontmatter metadata and excludes standalone
 client setup, scripts and REST examples. See [submission instructions](plugins/chatgpt/README.md)
 for review materials and validation limits. Builds use the current working tree;

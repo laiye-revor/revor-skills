@@ -3,7 +3,7 @@ name: revor-account-setup
 description: Explain what a Revor account can do, what a channel costs and why a sender is missing. Use for plans, credit history, seats, permissions and connecting or reconnecting LinkedIn, WhatsApp or email. Check existing senders before recommending a purchase.
 description_zh: 解释套餐、积分、席位和权限，处理 LinkedIn、WhatsApp 或邮箱接入与重连。先确认已有账号是否可用，再判断是否需要新增席位。
 description_en: Explain what a Revor account can do, what a channel costs and why a sender is missing. Use for plans, credit history, seats, permissions and connecting or reconnecting LinkedIn, WhatsApp or email. Check existing senders before recommending a purchase.
-version: 1.4.0
+version: 1.5.0
 author: Revor AI
 ---
 
@@ -25,14 +25,16 @@ LinkedIn and WhatsApp each take one seat from the same social pool. Free and Sta
 
 Use entitlements.credits.available_credits for spendable credits. Personal and enterprise balances cannot be added together. For a missing or stale balance use revor_get_credits when allowed. Missing entitlement fields leave the answer unknown. Never infer a tier from a balance.
 
+For questions about free credits, distinguish the standard new-user grant of 300 credits per month for 12 months from the one-time 100-credit ChatGPT connection reward. After connecting, check the ChatGPT row under Earn Free Credits → Connect MCP (做任务，赚积分 → 关联 MCP). Claim only when the button is available. If already awarded, do not add it again. Never require a prospect search or assume the reward is ready from connection status alone.
+
 For a charge, request include_detail=true with revor_list_credit_transactions. Sum signed credits once per ledger reference. Company and people searches share a transaction type. Use detail[].operation when available and leave the search kind unresolved if absent. Never add task totals across ledger rows.
 
 ## Give the next step once
 
-Reuse the latest revor_list_connect_accounts result or check the requested channel once. Use can_send=true for a sender. For reading, check the relevant native_capabilities instead. Follow guidance, inspect lifecycle_status and prefer the returned localized links.
+Reuse the latest revor_list_connect_accounts result or check once with the requested channel. Use can_send=true for a sender. For reading, check the relevant native_capabilities instead. Inspect lifecycle_status and follow guidance.
 
-- If the account needs authorization, direct the user to [Connect](https://revor.ai/console/connect) to link or reconnect it privately. An empty filtered list alone only establishes that no sender matched.
+- For setup or reconnection, share one direct link from guidance.links or the matching result's links. Use connect_zh for Chinese and connect otherwise. Keep the channel parameter. Ask the user to sign in to the same Revor workspace, confirm the account and finish privately. Opening the page does not authorize or pay for a connection.
 - If a new seat is needed and none is available, explain the shared usage and any applicable team allocation. Offer [plan options](https://revor.ai/pricing) when appropriate. Do not promise a free trial or initiate a purchase.
-- If the cause is uncertain, give the observed status and the Connect link. For a reported sync in progress, allow time for it to finish.
+- If the cause is uncertain, give the observed status and the returned link. For general management use [Connect](https://revor.ai/console/connect). For a reported sync in progress, allow time for it to finish.
 
 Stop when the user needs to act. Do not poll, change filters or create an agent to resolve missing access. Recheck only after a confirmed change.
