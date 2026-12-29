@@ -9,16 +9,16 @@
 
 ```bash
 node scripts/build-chatgpt-plugin.mjs
-unzip -t dist/chatgpt/revor-ai-1.3.0.zip
+unzip -t dist/chatgpt/revor-ai-1.3.1.zip
 ```
 
-产物：`dist/chatgpt/revor-ai-1.3.0.zip`，旁边的 `.validation.json` 记录文件清单、大小、SHA-256 和未完成事项。
+产物：`dist/chatgpt/revor-ai-1.3.1.zip`，旁边的 `.validation.json` 记录文件清单、大小、SHA-256 和未完成事项。
 脚本使用明确的文件白名单，不读取 `.env`，不注册 OAuth client，不执行 MCP 业务操作。
 包内图标来源于 MailBridge 的 `public/favicon.ico` 内嵌的 128×128 PNG，存放在本目录 `assets/logo.png`。脚本仅依赖 Node.js 标准库，无需安装 MailBridge 依赖。
 
 ## 已准备的内容
 
-- Portable Agent Plugins 格式及 OpenAI 展示信息，当前版本 `1.3.0`。
+- Portable Agent Plugins 格式及 OpenAI 展示信息，当前版本 `1.3.1`。
 - 生产 MCP：`https://revor.ai/api/mcp`，Streamable HTTP、OAuth DCR；授权、令牌及客户端注册端点均按正式环境的服务发现结果显式声明。
 - 保留当前完整功能所需 scope，包含 `offline_access`；没有在本任务中改动已暂缓的最小权限方案。
 - 直接打包安装引导、企业发现、企业背调、联系人搜索、账号接入、智能体配置、外联、领英、海关、知识库、收件箱与商机 11 个 Skill。通过 onboardingSkill 指向 revor-get-started，安装后由用户选择运行。随包附带智能体和外联的 3 篇业务指南，按技能校验链接和白名单，排除独立客户端脚本。
