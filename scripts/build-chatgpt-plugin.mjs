@@ -9,6 +9,11 @@ import { deflateRawSync } from 'node:zlib';
 const root = fileURLToPath(new URL('../', import.meta.url));
 const source = path.join(root, 'plugins/chatgpt');
 const skills = ['revor-company-discovery', 'revor-company-research', 'revor-contact-search', 'revor-outreach', 'revor-account-setup', 'revor-agent-setup'];
+// 按技能显式列出可上传的业务指南，禁止把独立客户端的配置和脚本一并带入。
+const guides = {
+  'revor-agent-setup': ['inbound', 'outbound'],
+  'revor-outreach': ['linkedin', 'campaigns', 'conversations'],
+};
 const payload = new Map();
 for (const relative of ['plugin.json', 'mcp.json', 'assets/logo.png']) {
   payload.set(relative, await fs.readFile(path.join(source, relative)));
@@ -36,9 +41,20 @@ for (const name of skills) {
     '---', 'name: ' + name, 'description: ' + JSON.stringify(fields.description), 'metadata:',
     ...metadata.map(([key, value]) => '  ' + key + ': ' + JSON.stringify(value)),
     '---', '', main.slice(match[0].length).trim(), '',
-    'Use only the OAuth-connected Revor MCP server. If disconnected, ask the user to reconnect through ChatGPT. Never request credentials in chat.', '',
   ].join('\n');
-  assert.doesNotMatch(content, /references\/|scripts\/|REVOR_API_KEY/);
+  const expected = (guides[name] ?? []).map(id => 'references/' + id + '.md');
+  const links = [...content.matchAll(/\]\((references\/[^)]+)\)/g)].map(match => match[1]);
+  assert.deepEqual(links.sort(), expected.sort(), relative);
+  const localOnly = /standalone\.md|scripts\/|REVOR_API_KEY/;
+  assert.doesNotMatch(content, localOnly);
+  for (const link of expected) {
+    const key = 'skills/' + name + '/' + link;
+    const sourceFile = path.join(root, key);
+    assert.equal(await fs.realpath(sourceFile), sourceFile);
+    const guide = (await fs.readFile(sourceFile, 'utf8')).replaceAll('\r\n', '\n');
+    assert.doesNotMatch(guide, localOnly);
+    payload.set(key, Buffer.from(guide));
+  }
   payload.set(relative, Buffer.from(content));
 }
 const files = [...payload.keys()].sort();

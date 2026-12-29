@@ -21,8 +21,8 @@ unzip -t dist/chatgpt/revor-ai-1.1.0.zip
 - Portable Agent Plugins 格式及 OpenAI 展示信息，当前版本 `1.1.0`。
 - 生产 MCP：`https://revor.ai/api/mcp`，Streamable HTTP、OAuth DCR；授权、令牌及客户端注册端点均按正式环境的服务发现结果显式声明。
 - 保留当前完整功能所需 scope，包含 `offline_access`；没有在本任务中改动已暂缓的最小权限方案。
-- 直接打包现有企业发现、企业背调、联系人搜索、账号接入、智能体配置、外联 6 个 Skill；不新增综合 Skill。导出时统一加入 ChatGPT 专用 OAuth/MCP 执行约束，禁止在 ChatGPT 中退回 API key、REST 或本地脚本路线。通用源文件保持原样。
-- 导出时将现有扩展 frontmatter 字段归入 `metadata`，保留多语言描述、版本和作者；仅打包各技能的 MCP 说明。独立客户端的使用说明保留在 references/standalone.md，脚本和本地配置不进入 ZIP。
+- 直接打包现有企业发现、企业背调、联系人搜索、账号接入、智能体配置、外联 6 个 Skill；不新增综合 Skill。随包附带智能体和外联的 5 篇业务指南，按技能校验链接和白名单，排除独立客户端脚本。
+- 导出时将现有扩展 frontmatter 字段归入 `metadata`，保留多语言描述、版本和作者；打包 MCP 说明和所引用的业务指南。独立客户端的使用说明保留在 references/standalone.md，脚本和本地配置不进入 ZIP。
 - 5 个正向、3 个反向审核用例定义仅在本地校验，ZIP 省略 test_cases 以保留管理页原用例。它们尚未通过审核账号端到端执行，不能当作已通过的测试报告。
 - 官网、隐私政策、条款和 MCP 支持文档链接；官网公开支持邮箱为 `support@revor.ai`。
 

@@ -80,8 +80,8 @@ Build the submission ZIP from these same six Skills:
 node scripts/build-chatgpt-plugin.mjs
 ```
 
-The output is `dist/chatgpt/revor-ai-1.1.0.zip`. The ChatGPT export adds an
-OAuth/MCP-only execution rule and normalizes frontmatter metadata and excludes standalone
+The output is `dist/chatgpt/revor-ai-1.1.0.zip`. The ChatGPT export includes the five linked
+workflow guides, normalizes frontmatter metadata and excludes standalone
 client setup, scripts and REST examples. See [submission instructions](plugins/chatgpt/README.md)
 for review materials and validation limits. Builds use the current working tree;
 review pending changes before submitting a release.

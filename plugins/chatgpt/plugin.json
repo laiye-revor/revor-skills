@@ -51,7 +51,7 @@
         "commerce_description": "The plugin does not sell products or process payments in ChatGPT. Existing Revor account plans and credits govern service usage."
       },
       "publication": {
-        "release_notes": "Add dedicated account and agent setup skills for seat checks and customer support, distinguish direct invitations from campaigns, and support agent drafts, incoming replies, quick searches and saved tables."
+        "release_notes": "Add account and agent setup guides. Explain how to choose searches, use existing contacts, prepare sales or support drafts, authorize invitations and verify campaign delivery."
       }
     }
   }

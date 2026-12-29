@@ -62,7 +62,8 @@ test("skills expose WorkBuddy marketplace metadata and cover core MCP workflows"
     for (const field of ["description", "description_zh", "description_en", "version", "author"]) {
       assert.match(frontmatter, new RegExp(`^${field}:\\s*\\S`, "m"), `${name} missing ${field}`)
     }
-    return source
+    const guides = [...source.matchAll(/\]\((references\/[a-z-]+\.md)\)/g)]
+    return [source, ...guides.map(([, file]) => fs.readFileSync(path.join(repoDir, "skills", name, file), "utf8"))].join("\n")
   }).join("\n")
 
   for (const tool of currentMcpTools) {

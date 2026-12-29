@@ -1,33 +1,36 @@
 ---
 name: revor-account-setup
-description: Check Revor plan, credits, permissions and available seats. Explain costs, connect or troubleshoot LinkedIn, WhatsApp and email accounts, and resolve missing senders or authorization problems.
-description_zh: 查看 Revor 套餐、积分、权限及剩余席位，解释费用，处理邮箱、LinkedIn、WhatsApp 接入和授权问题。
-description_en: Check Revor plan, credits, permissions and available seats. Explain costs, connect or troubleshoot LinkedIn, WhatsApp and email accounts, and resolve missing senders or authorization problems.
-version: 1.2.0
+description: Explain what a Revor account can do, what a channel costs and why a sender is missing. Use for plans, credit history, seats, permissions and connecting or reconnecting LinkedIn, WhatsApp or email. Check existing senders before recommending a purchase.
+description_zh: 解释套餐、积分、席位和权限，处理 LinkedIn、WhatsApp 或邮箱接入与重连。先确认已有账号是否可用，再判断是否需要新增席位。
+description_en: Explain what a Revor account can do, what a channel costs and why a sender is missing. Use for plans, credit history, seats, permissions and connecting or reconnecting LinkedIn, WhatsApp or email. Check existing senders before recommending a purchase.
+version: 1.3.0
 author: Revor AI
 ---
 
-# Account access and sender setup
+# Help someone use their Revor account
 
-Separate three steps. Authorizing a client gives it access to Revor. Connecting an email, LinkedIn or WhatsApp account adds a sender. Assigning that sender to an agent selects the identity it uses. A direct invitation needs no agent.
+Start with the user's question. A general question about pricing needs no account lookup. For “Can I do this on my plan?”, read revor_whoami once and reuse the answer. For “Why can’t I send?”, check the intended channel too. Never request a password, token or verification code in chat.
 
-## Explain the user's actual access
+## Identify the step that needs attention
 
-Use revor_whoami once and reuse the result. Inspect entitlements.tier, prospect_lists and permissions. When present, credits.available_credits is the spendable amount. Never add personal and enterprise balances. Use revor_get_credits if a requested balance is missing or needs refreshing, and revor_list_credit_transactions for specific charge questions. An older or restricted response may omit fields. Report unknown values honestly.
+Authorizing ChatGPT lets it use Revor within the permissions granted by the user. Each mailbox or social account needs its own connection in Revor. An agent can then be assigned an existing sender. Someone sending a single invitation can skip agent setup.
 
-For a new connection check seats.email or seats.social under entitlements. Compare total, used and available. A fully occupied pool can have working senders. A paused account can occupy a seat. If the pool is full, first check whether an existing account meets the need. Enterprise allocations can change, so confirm current availability in Connect.
+When Revor itself is disconnected, use the client's OAuth flow. If a particular tool lacks permission, explain which operation is unavailable. Repeating LinkedIn sign-in cannot fix a missing Revor permission.
 
-LinkedIn and WhatsApp each occupy one seat from a shared social pool. Free and Starter include zero, Scale one and Pro two. Extra and team seats can change this. Email has separate seats, including one on Free. Standard charges at connection and again each month are 500 credits per social account or 100 per mailbox. Prefer current server terms and the returned connection_credits and monthly_credits. These rates do not establish the cost of individual messages. Respect budgets and requests for information only.
+## Explain the cost in the user's situation
 
-## Resolve a missing sender
+Read the effective tier and permissions under entitlements. For a new connection, compare the relevant seats.email or seats.social total, used and available values. Paused accounts can occupy seats. A full pool can still contain a usable sender. Check the intended account before suggesting more capacity. Team allocations are snapshots and can change.
 
-For sender availability call revor_list_connect_accounts once for the requested channel, using can_send=true for sending. Reuse an existing result. Check lifecycle_status and native_capabilities before recommending the next action. Follow guidance when present and use returned links in the user's language.
+LinkedIn and WhatsApp each take one seat from the same social pool. Free and Starter include zero, Scale one and Pro two. Extra or enterprise seats can change the total. Email has a separate pool with one seat included on Free. An included seat still has a connection charge. Standard charges are 500 credits per social account or 100 per mailbox at connection and the same amount each month. Use current connection_credits and monthly_credits when provided. Quote action costs separately only when known.
 
-- No connection or no matching sender on an older server. Explain what was observed and link to [Connect](https://revor.ai/console/connect). A filtered empty list alone cannot establish the cause.
-- Expired authorization. Reconnect the intended account privately through Connect. Never ask for passwords or codes.
-- Confirmed seat shortage. Explain current use and [plan options](https://revor.ai/pricing), including available team allocations. Never purchase or promise a free trial.
-- Unknown or mixed status. Direct the user to review existing accounts. Avoid speculative diagnoses.
+Use entitlements.credits.available_credits for spendable credits. Personal and enterprise balances cannot be added together. For a missing or stale balance use revor_get_credits when allowed. To explain a specific charge inspect revor_list_credit_transactions. Missing entitlement fields on older or restricted connections mean the answer is unknown. Never infer a tier from a balance.
 
-Give one actionable next step. Stop while waiting for the user. Do not poll, change filters or create an agent. Recheck after a confirmed change. For an OAuth client that lost Revor access itself, reconnect the client before checking channel access.
+## Give the next step once
 
-Use current Revor MCP schemas and the authorized account. Reuse an idempotency key only for an exact retry. Never ask for secrets in chat.
+Reuse the latest revor_list_connect_accounts result or check the requested channel once. Use can_send=true for a sender. For reading, check the relevant native_capabilities instead. Follow guidance, inspect lifecycle_status and prefer the returned localized links.
+
+- If the account needs authorization, direct the user to [Connect](https://revor.ai/console/connect) to link or reconnect it privately. An empty filtered list alone only establishes that no sender matched.
+- If a new seat is needed and none is available, explain the shared usage and any applicable team allocation. Offer [plan options](https://revor.ai/pricing) when appropriate. Do not promise a free trial or initiate a purchase.
+- If the cause is uncertain, give the observed status and the Connect link. For a reported sync in progress, allow time for it to finish.
+
+Stop when the user needs to act. Do not poll, change filters or create an agent to resolve missing access. Recheck only after a confirmed change.

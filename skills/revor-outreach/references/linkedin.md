@@ -1,0 +1,7 @@
+# LinkedIn actions
+
+For network research, select an authorized connected account with the relevant read capability. Use revor_search_linkedin_people for live Classic searches. Second-degree means relative to this account. Keep query inputs unchanged with next_cursor and check returned_count because the provider can return a full page. Use revor_get_linkedin_relationship with the public identifier or provider ID. Check truncated or throttled sections before interpreting missing details.
+
+A profile establishes identity only. Inspect relationship data and, for possible prior invitations, revor_list_linkedin_invitations. Avoid duplicates. If the person is already connected, explain that an invitation is unnecessary. Obtain separate approval for a message. For an invitation verify the account, target and optional note before calling revor_invite_linkedin_connection. One accepted request by the service does not mean the recipient has accepted the invitation.
+
+For topic discovery use revor_search_linkedin_posts. For a specific author use revor_list_linkedin_posts. Pass post_id or share_url to revor_get_linkedin_post. Use revor_like_linkedin_post for a user-approved topic match and revor_react_linkedin_post for a chosen post. Comments and publication are visible actions. Confirm the account, audience or target and final content. Check result.status and never resubmit pending_confirmation or outcome_unknown.
