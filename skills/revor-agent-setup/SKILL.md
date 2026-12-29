@@ -1,9 +1,9 @@
 ---
 name: revor-agent-setup
-description: Design, save, test or activate a Revor sales or customer support agent. Use for personalized campaigns, automatic replies, knowledge, human handoff and follow-up sequences. Drafts can be prepared before connecting a sender. Single messages and invitations need no agent.
-description_zh: 设计、保存、测试或启用销售和客服智能体，配置自动回复、知识库、人工接管和跟进轮次。保存草稿无需接入发件账号，单次消息或邀请无需创建智能体。
-description_en: Design, save, test or activate a Revor sales or customer support agent. Use for personalized campaigns, automatic replies, knowledge, human handoff and follow-up sequences. Drafts can be prepared before connecting a sender. Single messages and invitations need no agent.
-version: 1.3.0
+description: Design, save, test or activate a Revor sales or customer support agent. Use for outbound strategy, automatic replies, handoff rules and follow-up sequences. Drafts can be prepared before connecting a sender. Single messages and invitations need no agent.
+description_zh: 设计、保存、测试或启用销售和客服智能体，配置自动回复、人工接管规则和跟进轮次。保存草稿无需接入发件账号，单次消息或邀请无需创建智能体。
+description_en: Design, save, test or activate a Revor sales or customer support agent. Use for outbound strategy, automatic replies, handoff rules and follow-up sequences. Drafts can be prepared before connecting a sender. Single messages and invitations need no agent.
+version: 1.4.0
 author: Revor AI
 ---
 

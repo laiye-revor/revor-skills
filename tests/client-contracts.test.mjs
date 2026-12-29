@@ -16,6 +16,10 @@ let server
 let baseUrl
 
 const skillNames = [
+  "revor-linkedin",
+  "revor-knowledge-base",
+  "revor-inbox-and-opportunities",
+  "revor-customs-data",
   "revor-company-discovery",
   "revor-company-research",
   "revor-contact-search",

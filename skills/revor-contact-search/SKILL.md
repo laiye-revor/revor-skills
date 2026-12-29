@@ -3,7 +3,7 @@ name: revor-contact-search
 description: Find decision-makers, work emails, business phones or LinkedIn profiles at known companies. Enrich selected prospect rows and assess who can be reached on the intended channel. Use for contact selection and verification before any outreach.
 description_zh: 在已知企业或指定名单行寻找决策人和业务联系方式，核实身份、职位与渠道可达性，为后续触达选择合适联系人。
 description_en: Find decision-makers, work emails, business phones or LinkedIn profiles at known companies. Enrich selected prospect rows and assess who can be reached on the intended channel. Use for contact selection and verification before any outreach.
-version: 1.3.0
+version: 1.4.0
 author: Revor AI
 ---
 
@@ -20,6 +20,8 @@ For missing contacts, run revor_research_key_contacts with relevant roles, or re
 For known companies outside a table, verify domains and call revor_find_contacts with domain or domains (up to ten). Positions apply across the batch and the limit applies per domain. For a pending batch follow revor_get_job and report failures separately from empty results. For an exploratory role across employers, use revor_quick_search_people or a saved person search.
 
 ## Verify before handing off
+
+For a named person use revor_quick_search_people when a candidate profile is needed. If positions is empty, check a dated business source before stating a current role. Label shared sales inboxes separately from personal addresses.
 
 For network-specific work choose an authorized LinkedIn account once with revor_list_connect_accounts, then use revor_search_linkedin_people and revor_get_linkedin_relationship with the returned identifier. If access needs attention, share the setup guidance and wait. A public profile alone cannot prove message eligibility.
 

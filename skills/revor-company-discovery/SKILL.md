@@ -3,7 +3,7 @@ name: revor-company-discovery
 description: Find target companies or people by market, role and fit. Choose a quick sample, a qualified saved prospect list or an exhibitor directory. Use for imports, reviewing or expanding existing lists and preparing rows for research or outreach.
 description_zh: 按市场、岗位和匹配条件寻找企业或人员，区分快速探索、正式名单与展商搜索，处理名单导入、查看和追加。
 description_en: Find target companies or people by market, role and fit. Choose a quick sample, a qualified saved prospect list or an exhibitor directory. Use for imports, reviewing or expanding existing lists and preparing rows for research or outreach.
-version: 1.3.0
+version: 1.4.0
 author: Revor AI
 ---
 
@@ -19,7 +19,7 @@ For supplied records use revor_import_prospects. For a file initialize with revo
 
 ## Choose a search
 
-Use revor_quick_search_companies or revor_quick_search_people for up to 25 exploratory candidates. Explain that results can lack verified fit or contact details. Even a search with no results can consume credits. For an explicit budget, establish that the request fits before executing.
+Use revor_quick_search_companies or revor_quick_search_people for up to 25 exploratory candidates. When actual import records or HS codes define the evidence, use customs data. Clarify ambiguous buyer searches before spending credits if the distinction matters. Explain that results can lack verified fit or contact details. Even a search with no results can consume credits. For an explicit budget, establish that the request fits before executing.
 
 Choose revor_create_prospect_list when the user needs scored results, more candidates, a persistent list or downstream batch research. Translate the goal into the target kind, geography and observable criteria. Use revor_whoami for standard list limits when available. Specify ces2027 or nrf2027 only for the corresponding exhibitor directory, which has its own limits. For additional results on a completed search use revor_expand_prospect_list with the additional count. Reuse an idempotency key only for an exact retry.
 

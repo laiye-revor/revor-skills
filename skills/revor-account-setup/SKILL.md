@@ -3,7 +3,7 @@ name: revor-account-setup
 description: Explain what a Revor account can do, what a channel costs and why a sender is missing. Use for plans, credit history, seats, permissions and connecting or reconnecting LinkedIn, WhatsApp or email. Check existing senders before recommending a purchase.
 description_zh: 解释套餐、积分、席位和权限，处理 LinkedIn、WhatsApp 或邮箱接入与重连。先确认已有账号是否可用，再判断是否需要新增席位。
 description_en: Explain what a Revor account can do, what a channel costs and why a sender is missing. Use for plans, credit history, seats, permissions and connecting or reconnecting LinkedIn, WhatsApp or email. Check existing senders before recommending a purchase.
-version: 1.3.0
+version: 1.4.0
 author: Revor AI
 ---
 
@@ -23,7 +23,9 @@ Read the effective tier and permissions under entitlements. For a new connection
 
 LinkedIn and WhatsApp each take one seat from the same social pool. Free and Starter include zero, Scale one and Pro two. Extra or enterprise seats can change the total. Email has a separate pool with one seat included on Free. An included seat still has a connection charge. Standard charges are 500 credits per social account or 100 per mailbox at connection and the same amount each month. Use current connection_credits and monthly_credits when provided. Quote action costs separately only when known.
 
-Use entitlements.credits.available_credits for spendable credits. Personal and enterprise balances cannot be added together. For a missing or stale balance use revor_get_credits when allowed. To explain a specific charge inspect revor_list_credit_transactions. Missing entitlement fields on older or restricted connections mean the answer is unknown. Never infer a tier from a balance.
+Use entitlements.credits.available_credits for spendable credits. Personal and enterprise balances cannot be added together. For a missing or stale balance use revor_get_credits when allowed. Missing entitlement fields leave the answer unknown. Never infer a tier from a balance.
+
+For a charge, request include_detail=true with revor_list_credit_transactions. Sum signed credits once per ledger reference. Company and people searches share a transaction type. Use detail[].operation when available and leave the search kind unresolved if absent. Never add task totals across ledger rows.
 
 ## Give the next step once
 

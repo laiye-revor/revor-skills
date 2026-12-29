@@ -8,11 +8,11 @@ import { deflateRawSync } from 'node:zlib';
 // 从同一仓库的现有 Skill 生成提交包，不维护第二份业务说明，也不读取环境文件。
 const root = fileURLToPath(new URL('../', import.meta.url));
 const source = path.join(root, 'plugins/chatgpt');
-const skills = ['revor-company-discovery', 'revor-company-research', 'revor-contact-search', 'revor-outreach', 'revor-account-setup', 'revor-agent-setup'];
+const skills = ['revor-company-discovery', 'revor-company-research', 'revor-contact-search', 'revor-outreach', 'revor-account-setup', 'revor-agent-setup', 'revor-linkedin', 'revor-inbox-and-opportunities', 'revor-knowledge-base', 'revor-customs-data'];
 // 按技能显式列出可上传的业务指南，禁止把独立客户端的配置和脚本一并带入。
 const guides = {
   'revor-agent-setup': ['inbound', 'outbound'],
-  'revor-outreach': ['linkedin', 'campaigns', 'conversations'],
+  'revor-outreach': ['campaigns'],
 };
 const payload = new Map();
 for (const relative of ['plugin.json', 'mcp.json', 'assets/logo.png']) {

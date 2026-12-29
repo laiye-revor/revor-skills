@@ -12,8 +12,12 @@ The repository currently includes:
 
 - `revor-account-setup`: plan, credits, seat usage and channel access.
 - `revor-agent-setup`: agent drafts, channel assignment, knowledge, previews and activation.
-- `revor-outreach`: direct actions, campaigns, delivery and replies.
-- `revor-company-research`: API-backed company research using public-web evidence, domain-based contact discovery, and customs trade data, with a sourced, decision-oriented response in chat.
+- `revor-outreach`: direct messages, campaigns, delivery and stopping.
+- `revor-company-research`: company and market research.
+- `revor-linkedin`: live network activity.
+- `revor-customs-data`: shipment evidence and trading partners.
+- `revor-inbox-and-opportunities`: messages, replies and sales priorities.
+- `revor-knowledge-base`: source materials, publication and retrieval.
 - `revor-contact-search`: single-domain and batch contact discovery, table enrichment and profile verification.
 - `revor-company-discovery`: quick company and people searches, saved tables, imports and expansion.
 
@@ -33,6 +37,10 @@ The Skills prefer the connected REVOR AI MCP when its tools are available. MCP a
 
 ```txt
 skills/
+  revor-linkedin/
+  revor-customs-data/
+  revor-inbox-and-opportunities/
+  revor-knowledge-base/
   revor-account-setup/
     SKILL.md
   revor-agent-setup/
@@ -74,13 +82,13 @@ Company discovery now uses the clearer `/api/v2/prospect-lists` entry points. Ex
 
 ## ChatGPT Plugin package
 
-Build the submission ZIP from these same six Skills:
+Build the submission ZIP from these same ten Skills:
 
 ```bash
 node scripts/build-chatgpt-plugin.mjs
 ```
 
-The output is `dist/chatgpt/revor-ai-1.1.0.zip`. The ChatGPT export includes the five linked
+The output is `dist/chatgpt/revor-ai-1.2.0.zip`. The ChatGPT export includes the three linked
 workflow guides, normalizes frontmatter metadata and excludes standalone
 client setup, scripts and REST examples. See [submission instructions](plugins/chatgpt/README.md)
 for review materials and validation limits. Builds use the current working tree;

@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "revor-ai",
-  "version": "1.1.0",
-  "description": "Discover prospects, research companies, find contacts and manage connected accounts, agents and outreach with Revor AI.",
+  "version": "1.2.0",
+  "description": "Find prospects, verify trade records, manage LinkedIn, configure agents and knowledge, review outreach and track customer replies with Revor AI.",
   "author": {
     "name": "LAIYE PTE. LTD.",
     "email": "support@revor.ai",
@@ -21,18 +21,20 @@
       "interface": {
         "displayName": "Revor AI",
         "shortDescription": "B2B research and outreach",
-        "longDescription": "Find companies and people, qualify prospect lists, investigate trade activity and locate business contacts. Check connected accounts, prepare outreach, configure agents for campaigns or customer support, and review conversations. Connect Revor through OAuth and authorize the relevant channel before sending. Review results and explicitly approve external actions.",
+        "longDescription": "Find companies and people, investigate markets and verify trade records. Review connected accounts and plan limits, configure agents and maintain their knowledge. Prepare outreach, manage LinkedIn activity, stop campaigns and review replies and opportunities. Connect Revor through OAuth and authorize the relevant channel before sending. Searches may use credits. Review external actions before approval.",
         "developerName": "LAIYE PTE. LTD.",
         "category": "Business & Operations",
         "capabilities": [
           "Company discovery",
-          "Public-web company research",
-          "Business contact search",
-          "Customs and trade analysis",
-          "Saved searches and job tracking",
-          "Authorized outreach",
-          "Account setup and agent drafts",
-          "Campaigns and inbound replies"
+          "Company and market research",
+          "Trade records",
+          "Business contacts",
+          "Account setup",
+          "Agent configuration",
+          "Knowledge bases",
+          "LinkedIn activity",
+          "Outreach campaigns",
+          "Inbox and opportunities"
         ],
         "websiteURL": "https://revor.ai",
         "supportURL": "https://revor.ai/docs/mcp",
