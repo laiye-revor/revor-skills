@@ -20,10 +20,18 @@ const skillNames = [
   "revor-company-research",
   "revor-contact-search",
   "revor-outreach",
+  "revor-account-setup",
+  "revor-agent-setup",
 ]
 
 const currentMcpTools = [
   "revor_whoami",
+  "revor_create_agent",
+  "revor_create_agent_from_website",
+  "revor_preview_autoreply",
+  "revor_bind_agent_channel",
+  "revor_invite_linkedin_connection",
+  "revor_start_smart_outreach",
   "revor_get_credits",
   "revor_list_connect_accounts",
   "revor_send_outreach",
@@ -47,7 +55,7 @@ const currentMcpTools = [
   "revor_cancel_job",
 ]
 
-test("skills expose WorkBuddy marketplace metadata and cover every current MCP tool", () => {
+test("skills expose WorkBuddy marketplace metadata and cover core MCP workflows", () => {
   const sources = skillNames.map((name) => {
     const source = fs.readFileSync(path.join(repoDir, "skills", name, "SKILL.md"), "utf8")
     const frontmatter = source.split("---", 3)[1] || ""

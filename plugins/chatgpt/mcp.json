@@ -8,13 +8,26 @@
         "com.openai": {
           "auth": {
             "type": "oauth",
-            "client": { "mode": "dcr" },
+            "authorizationUrl": "https://revor.ai/api/mcp-auth/oauth2/authorize",
+            "tokenUrl": "https://revor.ai/api/mcp-auth/oauth2/token",
+            "client": {
+              "mode": "dcr"
+            },
             "baseScopes": [
-              "mcp:identity.read", "mcp:jobs.read", "mcp:websets.read",
-              "mcp:websets.write", "mcp:research.write", "mcp:contacts.write",
-              "mcp:customs.write", "mcp:billing.read", "mcp:connect.read",
-              "mcp:outreach.write", "mcp:jobs.write", "offline_access"
-            ]
+              "mcp:identity.read",
+              "mcp:jobs.read",
+              "mcp:websets.read",
+              "mcp:websets.write",
+              "mcp:research.write",
+              "mcp:contacts.write",
+              "mcp:customs.write",
+              "mcp:billing.read",
+              "mcp:connect.read",
+              "mcp:outreach.write",
+              "mcp:jobs.write",
+              "offline_access"
+            ],
+            "registrationUrl": "https://revor.ai/api/mcp-auth/oauth2/register"
           }
         }
       }

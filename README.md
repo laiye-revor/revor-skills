@@ -10,10 +10,12 @@ Each skill is defined by a `SKILL.md` file and may include additional reference 
 
 The repository currently includes:
 
-- `revor-outreach`: function-triggered outreach execution via Revor, with guidance for LinkedIn, Email, WhatsApp, connected account checks, message dispatch, and LinkedIn post-like warm-up flows.
+- `revor-account-setup`: plan, credits, seat usage and channel access.
+- `revor-agent-setup`: agent drafts, channel assignment, knowledge, previews and activation.
+- `revor-outreach`: direct actions, campaigns, delivery and replies.
 - `revor-company-research`: API-backed company research using public-web evidence, domain-based contact discovery, and customs trade data, with a sourced, decision-oriented response in chat.
-- `revor-contact-search`: focused employee and decision-maker lookup by official company domain through the Revor contacts API.
-- `revor-company-discovery`: natural-language target-company discovery through Revor Websets, with automatic qualification, polling, and ranked results.
+- `revor-contact-search`: single-domain and batch contact discovery, table enrichment and profile verification.
+- `revor-company-discovery`: quick company and people searches, saved tables, imports and expansion.
 
 More Revor workflow skills can be added under `skills/` as the project evolves.
 
@@ -31,6 +33,10 @@ The Skills prefer the connected REVOR AI MCP when its tools are available. MCP a
 
 ```txt
 skills/
+  revor-account-setup/
+    SKILL.md
+  revor-agent-setup/
+    SKILL.md
   revor-company-research/
     SKILL.md
     scripts/
@@ -68,14 +74,14 @@ Company discovery now uses the clearer `/api/v2/prospect-lists` entry points. Ex
 
 ## ChatGPT Plugin package
 
-Build the submission ZIP from these same four Skills:
+Build the submission ZIP from these same six Skills:
 
 ```bash
 node scripts/build-chatgpt-plugin.mjs
 ```
 
-The output is `dist/chatgpt/revor-ai-1.0.1.zip`. The ChatGPT export adds an
-OAuth/MCP-only execution rule and normalizes frontmatter metadata without changing
-the general-purpose source Skills. See [submission instructions](plugins/chatgpt/README.md)
+The output is `dist/chatgpt/revor-ai-1.1.0.zip`. The ChatGPT export adds an
+OAuth/MCP-only execution rule and normalizes frontmatter metadata and excludes standalone
+client setup, scripts and REST examples. See [submission instructions](plugins/chatgpt/README.md)
 for review materials and validation limits. Builds use the current working tree;
 review pending changes before submitting a release.
